@@ -1,0 +1,89 @@
+<?php
+
+include_once 'connection.php'; // Your database connection file
+
+// Assuming member is logged in and session contains member_id
+if (!isset($_SESSION['member_id'])) {
+    echo "<script>alert('Please log in first!'); window.location.href='login.php';</script>";
+    exit();
+}
+
+$member_id = $_SESSION['member_id'];
+
+// Fetch Member Biodata
+$query = "select* from member_tbl,member_detail_tbl,member_qualification_tbl,lifestyle_tbl,city_tbl,state_tbl,community_tbl,sub_community_tbl where member_tbl.member_id=member_detail_tbl.member_id and member_detail_tbl.member_detail_id=member_qualification_tbl.member_detail_id and member_detail_tbl.member_detail_id=lifestyle_tbl.member_detail_id and 
+member_tbl.member_city=city_tbl.city_id  and city_tbl.state_id=state_tbl.state_id and member_detail_tbl.member_sub_community_id=sub_community_tbl.sub_community_id and sub_community_tbl.community_id=community_tbl.community_id and member_tbl.member_id=$member_id";
+
+
+//echo $query;
+$result=mysqli_query($conn,$query);
+$member=mysqli_fetch_array($result);
+
+if (!$result) {
+die("Query Failed: " . mysqli_error($conn));}
+
+/* if (!$member) {
+    echo "<script>alert('No biodata found!'); window.location.href='dashboard.php';</script>";
+    exit();
+}  */
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><?php echo $WEB_TITLE; ?></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #007bff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="card shadow-lg p-4">
+            <h2 class="text-center mb-4">Biodata</h2>
+            <div class="text-center mb-4">
+                <img src="member_profiles/<?php echo $member['member_image']; ?>" alt="Profile Image" class="profile-img">
+            </div>
+            <table class="table table-bordered">
+                <tr><th>Name</th><td><?php echo $member['member_firstname'] . ' ' . $member['member_lastname']; ?></td></tr>
+                <tr><th>Gender</th><td><?php echo $member['member_gender']; ?></td></tr>
+                <tr><th>Date of Birth</th><td><?php echo $member['member_dob'] . " (" . $member['member_age'] . " Y)"; ?></td></tr>
+                <tr><th>Contact</th><td><?php echo $member['member_contact']; ?></td></tr>
+                <tr><th>Email</th><td><?php echo $member['member_email']; ?></td></tr>
+                <tr><th>Address</th><td><?php echo $member['residential_status'] . ", ". $member['state_name'] ; ?></td></tr>
+                <!--<tr><th>City</th><td><?php //echo $member['city_name']; ?></td></tr>-->
+                <!--<tr><th>State</th><td><?php echo $member['state_name']; ?></td></tr>-->
+                <tr><th>Community</th><td><?php echo $member['community_name']; ?></td></tr>
+                <tr><th>Sub-Community</th><td><?php echo $member['sub_community_name']; ?></td></tr>
+                <tr><th>Qualification</th><td><?php echo $member['member_qualification']; ?></td></tr>
+                <tr><th>Occupation</th><td><?php echo $member['member_occupation']; ?></td></tr>
+                <tr><th>Income</th><td><?php echo $member['member_income']; ?></td></tr>
+                <tr><th>Height / Weight</th><td><?php echo $member['member_height'] . " cm/ " . $member['member_weight'] . " kg"; ?></td></tr>
+                <!--<tr><th>Weight</th><td><?php //echo $member['member_weight']; ?> kg</td></tr>-->
+                <tr><th>Marital Status</th><td><?php echo $member['marital_status']; ?></td></tr>
+                <tr><th>Religion</th><td><?php echo $member['member_religion']; ?></td></tr>
+                <tr><th>Food Preferences</th><td><?php echo $member['member_diet']; ?></td></tr>
+                <tr><th>Smoking</th><td><?php echo $member['smoking_habbits']; ?></td></tr>
+                <tr><th>Drinking</th><td><?php echo $member['drinking_habbits']; ?></td></tr>
+                <tr><th>Hobbies</th><td><?php echo $member['hobbies_interest']; ?></td></tr>
+                <tr><th>Language known</th><td><?php echo $member['language_known']; ?></td></tr>
+            </table>
+            <div class="text-center">
+                <a href="all_profiles.php" class="btn btn-primary">Back</a>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

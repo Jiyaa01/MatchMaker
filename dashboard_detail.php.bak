@@ -1,0 +1,24 @@
+<?php 
+	include_once 'connection.php';
+	$currentPage = basename($_SERVER['PHP_SELF']);
+	
+	$str="Select * from member_tbl,member_detail_tbl,member_qualification_tbl,lifestyle_tbl where member_tbl.member_id=member_detail_tbl.member_id and member_detail_tbl.member_detail_id=member_qualification_tbl.member_detail_id and lifestyle_tbl.member_detail_id=member_detail_tbl.member_detail_id 
+	AND member_tbl.member_id='".$_SESSION["member_id"]."' AND member_tbl.member_id='1'";
+	$data=mysqli_query($conn,$str);
+    $row=mysqli_fetch_array($data);
+?>
+<ul>
+    <li><a href="user_dashboard.php?member_id=<?php echo $row['member_id']; ?>&religion=<?php echo $row['member_religion']; ?>&gen=<?php echo $row['member_gender']; ?>&city=<?php echo $row['member_city']; ?>" class="<?php echo ($currentPage == 'user_dashboard.php') ? 'act' : ''; ?>"><i class="fa fa-tachometer" aria-hidden="true"></i>Dashboard</a></li>
+    
+   <!-- <li><a href="user_profile.php" class="<?php echo ($currentPage == 'user_profile.php') ? 'act' : ''; ?>"><i class="fa fa-male" aria-hidden="true"></i>Profile</a></li>-->
+    
+    <li><a href="user_interests.php" class="<?php echo ($currentPage == 'user_interests.php') ? 'act' : ''; ?>"><i class="fa fa-handshake-o" aria-hidden="true"></i>Interests</a></li>
+    
+    <!--<li><a href="user_chat.php" class="<?php echo ($currentPage == 'user_chat.php') ? 'act' : ''; ?>"><i class="fa fa-commenting-o" aria-hidden="true"></i>Chat list</a></li>-->
+    
+    <li><a href="user_plan.php" class="<?php echo ($currentPage == 'user_plan.php') ? 'act' : ''; ?>"><i class="fa fa-money" aria-hidden="true"></i>Plan</a></li>
+    
+    <!--<li><a href="user_setting.php" class="<?php echo ($currentPage == 'user_setting.php') ? 'act' : ''; ?>"><i class="fa fa-cog" aria-hidden="true"></i>Setting</a></li>-->
+    
+    <li><a href="logout.php"><i class="fa fa-sign-out" aria-hidden="true"></i>Log out</a></li>
+</ul>
